@@ -8,7 +8,7 @@ export default function PostList({ posts }:{posts: BlogPost[] }) {
 
     const tags = [
     'All',
-    ...new Set(posts.flatMap(post => post.tags))
+    ...new Set(posts.flatMap(post => post.tags.split(",").map(tag => tag.trim())))
     ];
 
     const filteredPosts = posts.filter((post) => {
