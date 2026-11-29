@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Arimo, Inter } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "./components/themeToggle";
+import { cn } from "@/lib/utils";
+import NavigationBar from "./components/navbar";
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const arimoSans = Arimo({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: "lifestyleblog",
@@ -20,10 +15,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} data-theme="dark">
-      <body className="p-4 text-base font-medium bg-ctp-base dark:bg-gray-800 dark:text-white">
+    <html lang="en" className={cn(arimoSans.className, "font-sans", inter.variable)} data-theme="dark">
+      <body className="text-base bg-ctp-base dark:bg-gray-800 dark:text-white flex justify-center">
         <ThemeProvider>
-          {children}
+          <div className="w-full">
+              <NavigationBar />
+              <div className="flex justify-center p-2">
+                {children}
+              </div>
+          </div>
+   
         </ThemeProvider>
       </body>
     </html>
