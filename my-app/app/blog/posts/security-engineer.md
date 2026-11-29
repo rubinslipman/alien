@@ -1,7 +1,7 @@
 ---
 title: Dream of being a security engineer
 date: 2026-10-24
-summary:
+summary: Tempting
 tags: security
 ---
 

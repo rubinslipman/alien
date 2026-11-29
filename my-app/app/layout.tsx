@@ -19,12 +19,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="text-base bg-ctp-base dark:bg-gray-800 dark:text-white flex justify-center">
         <ThemeProvider>
           <div className="w-full">
-              <NavigationBar />
-              <div className="flex justify-center p-2">
-                {children}
-              </div>
+            <NavigationBar />
+            <div className="flex justify-center p-2">
+              {children}
+            </div>
           </div>
-   
         </ThemeProvider>
       </body>
     </html>

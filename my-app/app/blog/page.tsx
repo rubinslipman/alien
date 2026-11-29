@@ -25,20 +25,19 @@ export default function Page() {
   return (
     <main>
       <section>
-        <div>
-          <h1 >Travel Journal</h1>
-          <p>Notes from the Road</p>
-          <p>Field stories about slow mornings, open roads, and the places that change the pace of a day.</p>
+        <div className="flex flex-col p-2">
+            <h1 className="text-4xl">Blog Posts</h1>
+            <p className="">Checkout out some of my writings!</p>
         </div>
-
-        <ul>
+      
+        <ul className="flex flex-col gap-2 border p-2">
           {posts.map((post) => (
-            <li key={post.slug}>
+            <li key={post.slug} className="p-2">
               <article>
-                <time dateTime={post.date}>{post.date}</time>
-                <h2>{post.title}</h2>
-                <p>{post.summary}</p>
-                <a href={`/blog/${post.slug}`}>Read article</a>
+                <time dateTime={post.date} className="bg-blue-500 p-1">{post.date}</time>
+                <h2 className="text-2xl">{post.title}</h2>
+                <p>{post.summary}...</p>
+                <a href={`/blog/${post.slug}`} className="underline">Read article</a>
               </article>
             </li>
           ))}
